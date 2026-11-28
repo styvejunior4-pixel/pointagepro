@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PointagePro">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>PointagePro – IT Tech compagnie</title>
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--tx:#14202e;--mut:#6a7889;--bd:#e0e6ee;--br:#0b3d91;--ac:#1f7ae0;--ok:#16a34a;--ko:#dc2626;--wa:#d97706;--cg:#7c3aed;--sh:0 1px 3px rgba(16,32,54,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131b;--card:#17202b;--tx:#e8eef5;--mut:#92a0b2;--bd:#263241;--br:#12306b;--ac:#5aa2ff;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d131b;--card:#17202b;--tx:#e8eef5;--mut:#92a0b2;--bd:#263241;--br:#12306b;--ac:#5aa2ff;--sh:none}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--br);z-index:30}
+header{background:linear-gradient(135deg,var(--br),#1f7ae0);color:#fff;padding:16px 16px 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.w{max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand b{display:block;font-size:17px;line-height:1.1}.brand span{font-size:12px;opacity:.85}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+h2{font-size:17px;margin:0 0 4px}.mut{color:var(--mut);font-size:13px}
+input,select,button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px}
+input,select{width:100%}button{cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}
+.dn{display:flex;align-items:center;gap:8px}.dn button{padding:0;width:44px;font-size:18px}.dn input{text-align:center;font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.kp div{background:var(--card);border:1px solid var(--bd);border-radius:12px;text-align:center;padding:10px 2px;box-shadow:var(--sh)}
+.kp b{display:block;font-size:22px}.kp span{font-size:11px;color:var(--mut)}
+.kp .P b{color:var(--ok)}.kp .R b{color:var(--wa)}.kp .A b{color:var(--ko)}.kp .C b{color:var(--cg)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.inf{flex:1;min-width:0}.nm{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:1px 6px;color:var(--mut)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.st button{padding:8px 2px;font-size:13px;min-height:40px}
+.st .on[data-s=P]{background:var(--ok);border-color:var(--ok);color:#fff}
+.st .on[data-s=R]{background:var(--wa);border-color:var(--wa);color:#fff}
+.st .on[data-s=A]{background:var(--ko);border-color:var(--ko);color:#fff}
+.st .on[data-s=C]{background:var(--cg);border-color:var(--cg);color:#fff}
+.hr{font-size:12px;color:var(--mut);margin-top:6px}
+a{color:var(--ac);text-decoration:none}
+.sm{padding:6px 10px;min-height:36px;font-size:13px}.dg{color:var(--ko)}
+.emp{display:none}.empty{text-align:center;color:var(--mut);padding:26px 8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:25}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);min-height:52px;padding:4px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ac);font-weight:700}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:center;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.bar{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:40}
+#sheet.on{display:flex}#sheet .in{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.err{color:var(--ko);font-size:13px;min-height:18px;margin-top:6px}
+footer{text-align:center;color:var(--mut);font-size:11px;padding:10px 0 4px}
+</style>
+</head>
+<body>
+<header><div class="w brand"><div class="logo">ITC</div><div><b>IT Tech compagnie</b><span>PointagePro · Gestion des présences</span></div></div></header>
+<main>
+<section class="screen on" id="s-day">
+  <div class="dn"><button id="prev" aria-label="Jour précédent">‹</button><input type="date" id="date"><button id="next" aria-label="Jour suivant">›</button></div>
+  <div class="kp" id="kp"></div>
+  <div class="row" style="margin-bottom:12px"><input id="q" type="search" placeholder="Rechercher nom ou matricule"><button id="allP" class="p" style="white-space:nowrap">Tous présents</button></div>
+  <div id="list"></div>
+</section>
+<section class="screen" id="s-emp">
+  <div class="row sp" style="margin-bottom:12px"><div><h2>Employés</h2><div class="mut" id="cnt"></div></div><button class="p" id="new">+ Ajouter</button></div>
+  <div id="elist"></div>
+</section>
+<section class="screen" id="s-rep">
+  <h2>Rapport mensuel</h2><div class="mut" style="margin-bottom:10px">Synthèse des présences par employé</div>
+  <input type="month" id="month" style="margin-bottom:12px">
+  <div class="card ov" id="recap"></div>
+  <button class="p" id="copy" style="width:100%">Exporter le rapport (CSV)</button>
+  <div class="mut" id="cmsg" style="text-align:center;margin-top:8px"></div>
+</section>
+<footer>© IT Tech compagnie · Tous droits réservés</footer>
+</main>
+<nav>
+  <button data-t="day" class="on"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h9"/></svg>Pointage</button>
+  <button data-t="emp"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M17 5a3.5 3.5 0 010 7M21.5 20c0-2.8-1.8-4.8-4.3-5.6"/></svg>Employés</button>
+  <button data-t="rep"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rapports</button>
+</nav>
+<div id="sheet"><div class="in">
+  <h2 id="ft">Nouvel employé</h2>
+  <label>Nom complet *</label><input id="fn" autocomplete="off">
+  <label>Matricule *</label><input id="fm" autocomplete="off" placeholder="ex. ITC-001">
+  <label>Numéro de téléphone *</label><input id="fp" type="tel" inputmode="tel" placeholder="ex. +237 6 00 00 00 00">
+  <label>Poste (facultatif)</label><input id="fr" autocomplete="off">
+  <div class="err" id="fe"></div>
+  <div class="row" style="margin-top:8px"><button id="fc" style="flex:1">Annuler</button><button id="fs" class="p" style="flex:1">Enregistrer</button></div>
+</div></div>
+<script>
+var KEY="itc_pointagepro_v2",data={emps:[],rec:{}},edit=null;
+try{var s=localStorage.getItem(KEY)||localStorage.getItem("ittech_presence_v1");if(s){var d=JSON.parse(s);if(d&&d.emps&&d.rec)data=d}}catch(e){}
+data.emps.forEach(function(e){e.mat=e.mat||"";e.tel=e.tel||""});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return n<10?"0"+n:""+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function get(day,id){var v=(data.rec[day]||{})[id];return v?(typeof v=="string"?{s:v}:v):null}
+var LAB={P:"Présent",R:"Retard",A:"Absent",C:"Congé"};
+function ini(n){var p=n.trim().split(/\s+/);return((p[0]||"?")[0]+(p[1]?p[1][0]:"")).toUpperCase()}
+$("date").value=iso(new Date());$("month").value=$("date").value.slice(0,7);
+
+function day(){return $("date").value}
+function renderDay(){
+  var q=$("q").value.toLowerCase(),c={P:0,R:0,A:0,C:0};
+  data.emps.forEach(function(e){var r=get(day(),e.id);if(r)c[r.s]++});
+  $("kp").innerHTML=["P","R","A","C"].map(function(k){return'<div class="'+k+'"><b>'+c[k]+'</b><span>'+LAB[k]+'s</span></div>'}).join("");
+  var L=data.emps.filter(function(e){return(e.nom+" "+e.mat).toLowerCase().indexOf(q)>-1});
+  if(!L.length){$("list").innerHTML='<div class="card empty">'+(data.emps.length?"Aucun résultat.":"Aucun employé enregistré.<br>Ouvrez l’onglet Employés pour commencer.")+'</div>';return}
+  $("list").innerHTML=L.map(function(e){var r=get(day(),e.id)||{};
+    return'<div class="card"><div class="row"><div class="av">'+esc(ini(e.nom))+'</div><div class="inf"><div class="nm">'+esc(e.nom)+'</div><span class="tag">'+esc(e.mat)+'</span> <span class="mut">'+esc(e.role||"")+'</span></div></div>'+
+    '<div class="st">'+["P","R","A","C"].map(function(k){return'<button data-s="'+k+'" data-id="'+e.id+'" class="'+(r.s==k?"on":"")+'">'+LAB[k]+'</button>'}).join("")+'</div>'+
+    (r.t?'<div class="hr">Arrivée enregistrée à '+r.t+'</div>':"")+'</div>'}).join("");
+}
+function renderEmp(){
+  $("cnt").textContent=data.emps.length+" employé"+(data.emps.length>1?"s":"");
+  if(!data.emps.length){$("elist").innerHTML='<div class="card empty">Aucun employé. Touchez « + Ajouter ».</div>';return}
+  $("elist").innerHTML=data.emps.map(function(e){
+    return'<div class="card"><div class="row"><div class="av">'+esc(ini(e.nom))+'</div><div class="inf"><div class="nm">'+esc(e.nom)+'</div><span class="tag">'+esc(e.mat)+'</span> <span class="mut">'+esc(e.role||"")+'</span><div><a href="tel:'+esc(e.tel.replace(/[^+\d]/g,""))+'">'+esc(e.tel)+'</a></div></div></div>'+
+    '<div class="row" style="margin-top:10px"><button class="sm" data-ed="'+e.id+'" style="flex:1">Modifier</button><button class="sm dg" data-del="'+e.id+'" style="flex:1">Supprimer</button></div></div>'}).join("");
+}
+function stats(m){return data.emps.map(function(e){var c={P:0,R:0,A:0,C:0};
+  for(var d in data.rec){if(d.indexOf(m)===0){var r=get(d,e.id);if(r)c[r.s]++}}
+  var w=c.P+c.R+c.A;return{e:e,c:c,rate:w?Math.round((c.P+c.R)/w*100):null}})}
+function renderRep(){
+  var m=$("month").value;if(!m||!data.emps.length){$("recap").innerHTML='<div class="empty">Aucune donnée.</div>';return}
+  $("recap").innerHTML="<table><tr><th>Employé</th><th>Prés.</th><th>Ret.</th><th>Abs.</th><th>Congé</th><th>Taux</th></tr>"+stats(m).map(function(x){
+    return"<tr><td>"+esc(x.e.nom)+'<div class="mut">'+esc(x.e.mat)+"</div></td><td>"+x.c.P+"</td><td>"+x.c.R+"</td><td>"+x.c.A+"</td><td>"+x.c.C+"</td><td>"+(x.rate===null?"–":x.rate+" %")+'<div class="bar"><i style="width:'+(x.rate||0)+'%"></i></div></td></tr>'}).join("")+"</table>";
+}
+function all(){renderDay();renderEmp();renderRep()}
+
+document.querySelector("nav").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;
+  document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll(".screen").forEach(function(x){x.classList.toggle("on",x.id=="s-"+b.dataset.t)});window.scrollTo(0,0)};
+$("list").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;
+  var r=data.rec[day()]=data.rec[day()]||{},cur=get(day(),b.dataset.id);
+  if(cur&&cur.s==b.dataset.s)delete r[b.dataset.id];
+  else{var n=new Date(),o={s:b.dataset.s};if(o.s=="P"||o.s=="R")o.t=pad(n.getHours())+":"+pad(n.getMinutes());r[b.dataset.id]=o}
+  save();renderDay();renderRep()};
+$("allP").onclick=function(){var r=data.rec[day()]=data.rec[day()]||{},n=new Date(),t=pad(n.getHours())+":"+pad(n.getMinutes());
+  data.emps.forEach(function(e){if(!r[e.id])r[e.id]={s:"P",t:t}});save();all()};
+$("q").oninput=renderDay;
+function shift(n){var d=new Date(day()+"T12:00:00");d.setDate(d.getDate()+n);$("date").value=iso(d);$("month").value=day().slice(0,7);all()}
+$("prev").onclick=function(){shift(-1)};$("next").onclick=function(){shift(1)};
+$("date").onchange=function(){if(day()){$("month").value=day().slice(0,7);all()}};
+$("month").onchange=renderRep;
+
+function open(id){edit=id||null;var e=data.emps.filter(function(x){return x.id==id})[0]||{};
+  $("ft").textContent=id?"Modifier l’employé":"Nouvel employé";
+  $("fn").value=e.nom||"";$("fm").value=e.mat||"";$("fp").value=e.tel||"";$("fr").value=e.role||"";$("fe").textContent="";$("sheet").classList.add("on")}
+function close(){$("sheet").classList.remove("on")}
+$("new").onclick=function(){open()};$("fc").onclick=close;
+$("fs").onclick=function(){
+  var n=$("fn").value.trim(),m=$("fm").value.trim(),p=$("fp").value.trim();
+  if(!n||!m||!p){$("fe").textContent="Nom, matricule et téléphone sont obligatoires.";return}
+  if(!/^[+\d][\d\s().-]{5,}$/.test(p)){$("fe").textContent="Numéro de téléphone invalide.";return}
+  if(data.emps.some(function(x){return x.mat.toLowerCase()==m.toLowerCase()&&x.id!=edit})){$("fe").textContent="Ce matricule existe déjà.";return}
+  if(edit){var e=data.emps.filter(function(x){return x.id==edit})[0];e.nom=n;e.mat=m;e.tel=p;e.role=$("fr").value.trim()}
+  else data.emps.push({id:"e"+Date.now(),nom:n,mat:m,tel:p,role:$("fr").value.trim()});
+  save();close();all()};
+$("elist").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.ed)open(b.dataset.ed);
+  else if(b.dataset.del){if(!confirm("Supprimer cet employé et tout son historique ?"))return;
+    var id=b.dataset.del;data.emps=data.emps.filter(function(e){return e.id!=id});for(var d in data.rec)delete data.rec[d][id];save();all()}};
+$("copy").onclick=function(){
+  var m=$("month").value,t="Matricule;Nom;Téléphone;Présents;Retards;Absences;Congés;Taux de présence\n"+stats(m).map(function(x){
+    return[x.e.mat,x.e.nom,x.e.tel,x.c.P,x.c.R,x.c.A,x.c.C,x.rate===null?"":x.rate+"%"].join(";")}).join("\n");
+  function ok(v){$("cmsg").textContent=v?"Rapport copié. Collez-le dans Excel ou un message.":"Copie impossible sur cet appareil."}
+  try{var bl=new Blob(["\ufeff"+t],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="rapport-presence-"+m+".csv";document.body.appendChild(a);a.click();a.remove();$("cmsg").textContent="Rapport exporté en fichier CSV."}catch(e){try{navigator.clipboard.writeText(t).then(function(){ok(true)},function(){ok(false)})}catch(e2){ok(false)}}};
+all();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
